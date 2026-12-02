@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Món Canh Thanh Mát & Bổ Dưỡng - Cẩm Nang Bếp Việt</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F8F4EC',
+              200: '#EFE7D6',
+            },
+            herb: {
+              50: '#F2F8F3',
+              100: '#E0EFE3',
+              500: '#3B7A57',
+              600: '#2E6346',
+              700: '#244F37',
+            },
+            terracotta: {
+              50: '#FFF6F0',
+              100: '#FFE8D9',
+              500: '#E06D3B',
+              600: '#C85828',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .recipe-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-stone-800 font-sans antialiased selection:bg-herb-100 selection:text-herb-700">
+
+  <!-- Toast Notification (Thay thế alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-stone-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+      <span class="w-6 h-6 rounded-full bg-herb-500 flex items-center justify-center text-white text-xs">✓</span>
+      <span id="toast-message">Đã sao chép công thức vào bộ nhớ tạm!</span>
+    </div>
+  </div>
+
+  <!-- Header & Hero Section -->
+  <header class="bg-gradient-to-br from-herb-700 via-herb-600 to-emerald-800 text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <svg class="w-full h-full" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="80" r="140" fill="white" />
+        <circle cx="700" cy="320" r="180" fill="white" />
+      </svg>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-cream-100 text-xs sm:text-sm font-medium mb-4">
+            <span>🍲</span>
+            <span>Thực đơn gia đình • Khẩu phần chuẩn 3–4 người ăn</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-3">
+            7 Món Canh Thanh Mát &amp; Bổ Dưỡng
+          </h1>
+          <p class="text-cream-100/90 text-sm sm:text-base leading-relaxed">
+            Tuyển tập 7 công thức canh Việt dân dã, dễ nấu tại nhà với bảng định lượng chi tiết, dự toán chi phí đi chợ và checklist nguyên liệu tiện lợi.
+          </p>
+        </div>
+
+        <!-- Quick Stats & Print Button -->
+        <div class="flex flex-wrap sm:flex-nowrap gap-3 no-print">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3 text-center min-w-[110px]">
+            <div class="text-2xl font-bold text-amber-300">7</div>
+            <div class="text-xs text-cream-100/80">Công thức</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3 text-center min-w-[130px]">
+            <div class="text-lg font-bold text-amber-300 mt-1">28k – 107k</div>
+            <div class="text-xs text-cream-100/80">Chi phí / nồi</div>
+          </div>
+          <button onclick="window.print()" class="bg-terracotta-500 hover:bg-terracotta-600 active:scale-95 transition-all text-white font-semibold px-5 py-3 rounded-2xl shadow-lg flex items-center justify-center gap-2 text-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>In thực đơn</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="mt-8 bg-white rounded-2xl p-3 sm:p-4 shadow-xl text-stone-800 no-print">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <!-- Search Input -->
+          <div class="md:col-span-5 relative">
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-stone-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Tìm tên món canh hoặc nguyên liệu (vd: tôm, sườn, cua...)"
+              class="w-full pl-11 pr-4 py-2.5 bg-cream-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-herb-500 focus:border-transparent transition"
+            />
+          </div>
+
+          <!-- Price Filter -->
+          <div class="md:col-span-3">
+            <select
+              id="price-filter"
+              class="w-full px-3.5 py-2.5 bg-cream-50 border border-stone-200 rounded-xl text-sm font-medium text-stone-700 focus:outline-none focus:ring-2 focus:ring-herb-500 cursor-pointer"
+            >
+              <option value="all">💰 Tất cả mức giá</option>
+              <option value="budget">Tiết kiệm (Dưới 50.000đ)</option>
+              <option value="medium">Tầm trung (50.000đ – 70.000đ)</option>
+              <option value="premium">Thịnh soạn (Trên 70.000đ)</option>
+            </select>
+          </div>
+
+          <!-- Time Filter -->
+          <div class="md:col-span-2">
+            <select
+              id="time-filter"
+              class="w-full px-3.5 py-2.5 bg-cream-50 border border-stone-200 rounded-xl text-sm font-medium text-stone-700 focus:outline-none focus:ring-2 focus:ring-herb-500 cursor-pointer"
+            >
+              <option value="all">⏱️ Thời gian nấu</option>
+              <option value="fast">Nấu nhanh (≤ 20 phút)</option>
+              <option value="slow">Ninh/Hầm (> 20 phút)</option>
+            </select>
+          </div>
+
+          <!-- View Controls -->
+          <div class="md:col-span-2 flex items-center justify-end gap-2">
+            <button
+              id="btn-grid"
+              onclick="setLayout('grid')"
+              title="Xem dạng lưới"
+              class="p-2.5 rounded-xl bg-herb-600 text-white transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+            </button>
+            <button
+              id="btn-list"
+              onclick="setLayout('list')"
+              title="Xem dạng danh sách"
+              class="p-2.5 rounded-xl bg-cream-100 text-stone-600 hover:bg-cream-200 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Price Disclaimer Note -->
+    <div class="bg-terracotta-50 border border-terracotta-100 rounded-2xl p-4 sm:p-5 mb-6 flex items-start gap-3.5 shadow-sm">
+      <div class="w-9 h-9 rounded-xl bg-terracotta-500 text-white flex items-center justify-center shrink-0 mt-0.5 font-bold text-base">
+        !
+      </div>
+      <div class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <span class="font-bold text-terracotta-600">Lưu ý về giá cả &amp; định lượng:</span>
+        Tất cả công thức được tính cho khẩu phần chuẩn <strong>3–4 người ăn</strong>. Mức giá hiển thị là <strong>giá ước tính tham khảo</strong> tại chợ truyền thống hoặc siêu thị ở Việt Nam (tính theo định lượng sử dụng thực tế), có thể dao động nhẹ tùy mùa vụ và khu vực. Các gia vị cơ bản sẵn có trong bếp (muối, hạt nêm, nước mắm, tiêu, đường, dầu ăn) không tính vào tổng chi phí nguyên liệu chính.
+      </div>
+    </div>
+
+    <!-- Action Toolbar: Expand/Collapse All & Result Count -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 no-print">
+      <div class="text-sm text-stone-600 font-medium">
+        Hiển thị <span id="result-count" class="font-bold text-herb-700">7</span> / 7 món canh
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          onclick="toggleAllRecipes(true)"
+          class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 hover:border-herb-500 text-stone-700 hover:text-herb-700 text-xs sm:text-sm font-medium shadow-xs transition cursor-pointer"
+        >
+          Mở rộng tất cả
+        </button>
+        <button
+          onclick="toggleAllRecipes(false)"
+          class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 hover:border-herb-500 text-stone-700 hover:text-herb-700 text-xs sm:text-sm font-medium shadow-xs transition cursor-pointer"
+        >
+          Thu gọn tất cả
+        </button>
+        <button
+          onclick="resetChecklist()"
+          class="px-3.5 py-2 rounded-xl bg-cream-200/70 hover:bg-cream-200 text-stone-700 text-xs sm:text-sm font-medium transition cursor-pointer"
+        >
+          Bỏ chọn checklist
+        </button>
+      </div>
+    </div>
+
+    <!-- Recipes Container -->
+    <div id="recipes-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Cards rendered by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200/80">
+      <div class="text-5xl mb-3">🥣</div>
+      <h3 class="text-lg font-bold text-stone-800 mb-1">Không tìm thấy món canh phù hợp</h3>
+      <p class="text-sm text-stone-500 mb-4">Hãy thử tìm với từ khóa khác hoặc đặt lại bộ lọc nhé.</p>
+      <button
+        onclick="resetFilters()"
+        class="px-5 py-2.5 bg-herb-600 hover:bg-herb-700 text-white text-sm font-semibold rounded-xl transition cursor-pointer"
+      >
+        Đặt lại bộ lọc
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Modal Xem Chi Tiết Món Ăn -->
+  <div id="recipe-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-xs p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-100 animate-fadeIn">
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-cream-100 border-t border-cream-200 mt-14 py-8 text-center text-xs sm:text-sm text-stone-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p class="font-semibold text-stone-700 mb-1">Cẩm Nang Ẩm Thực Gia Đình Việt • 7 Món Canh Thanh Mát &amp; Bổ Dưỡng</p>
+      <p>Mẹo nhỏ: Đánh dấu vào ô nguyên liệu ngay trên điện thoại khi đi chợ để không bỏ sót món nào nhé!</p>
+    </div>
+  </footer>
+
+  <script>
+    // Dữ liệu chi tiết 7 món canh chuẩn xác theo yêu cầu
+    const recipes = [
+      {
+        id: 1,
+        title: "Canh hến nấu cà chua",
+        badge: "Thanh nhiệt • Chua dịu",
+        time: "15 phút",
+        timeCategory: "fast",
+        priceRange: "~38.000 – 54.000đ",
+        priceCategory: "budget",
+        servings: "3–4 người ăn",
+        accentColor: "from-rose-500 to-orange-500",
+        icon: "🍅",
+        summary: "Nước canh ngọt thanh tự nhiên từ hến kết hợp vị chua nhẹ của cà chua và hương thơm đặc trưng của rau răm, thì là.",
+        ingredients: [
+          { name: "Ruột hến tươi", amount: "200g", price: "~25.000 – 35.000đ" },
+          { name: "Cà chua chín", amount: "3 quả", price: "~8.000 – 12.000đ" },
+          { name: "Hành lá, rau răm hoặc thì là", amount: "1 mớ nhỏ", price: "~3.000 – 5.000đ" },
+          { name: "Hành tím băm", amount: "1 củ", price: "~2.000đ" }
+        ],
+        steps: [
+          {
+            title: "Sơ chế",
+            desc: "Ruột hến rửa sạch với nước muối loãng, vớt ra để ráo. Cà chua rửa sạch, bổ múi cau. Hành lá, rau thơm nhặt rửa sạch, thái nhỏ."
+          },
+          {
+            title: "Xào nguyên liệu",
+            desc: "Phi thơm hành tím với chút dầu ăn, cho cà chua vào đảo đều đến khi hơi mềm, nêm chút muối/hạt nêm cho cà chua ra nước và lên màu đẹp. Cho ruột hến vào đảo nhanh tay khoảng 1–2 phút rồi trút ra bát (để hến không bị dai)."
+          },
+          {
+            title: "Nấu canh",
+            desc: "Đun sôi khoảng 1 – 1,2 lít nước lọc, trút phần cà chua (hoặc toàn bộ hến và cà chua) vào nồi. Khi nước sôi lại, nêm nước mắm, hạt nêm cho vừa miệng, thả hành lá/rau thơm vào rồi tắt bếp."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Canh củ cải trắng nấu sườn",
+        badge: "Ngọt xương • Bổ dưỡng",
+        time: "45 phút",
+        timeCategory: "slow",
+        priceRange: "~75.000 – 107.000đ",
+        priceCategory: "premium",
+        servings: "3–4 người ăn",
+        accentColor: "from-amber-500 to-orange-600",
+        icon: "🍖",
+        summary: "Nồi canh hầm đậm đà, nước dùng trong veo ngọt lịm từ sườn non, củ cải trắng, cà rốt và bắp ngọt.",
+        ingredients: [
+          { name: "Sườn non heo", amount: "400g", price: "~55.000 – 75.000đ" },
+          { name: "Củ cải trắng", amount: "1 củ vừa (~300g)", price: "~6.000 – 10.000đ" },
+          { name: "Cà rốt", amount: "1/2 củ (~100g)", price: "~3.000 – 5.000đ" },
+          { name: "Bắp ngọt", amount: "1 trái", price: "~8.000 – 12.000đ" },
+          { name: "Hành lá, ngò rí", amount: "1 ít", price: "~3.000 – 5.000đ" }
+        ],
+        steps: [
+          {
+            title: "Sơ chế",
+            desc: "Sườn chặt miếng vừa ăn, chần qua nước sôi có vài lát gừng đập dập rồi rửa sạch để khử mùi. Củ cải trắng, cà rốt gọt vỏ, cắt khúc vừa ăn; bắp ngọt cắt khoanh."
+          },
+          {
+            title: "Hầm sườn",
+            desc: "Cho sườn vào nồi cùng khoảng 1,3 – 1,5 lít nước, đun sôi và hớt bọt thường xuyên cho nước trong. Hạ nhỏ lửa, hầm sườn khoảng 25–30 phút cho mềm."
+          },
+          {
+            title: "Nấu chín rau củ",
+            desc: "Cho bắp ngọt và cà rốt vào nấu trước khoảng 7–10 phút, sau đó cho củ cải trắng vào nấu thêm 8–10 phút đến khi củ cải vừa chín tới (không bị nát). Nêm muối, hạt nêm, rắc hành ngò thái nhỏ rồi tắt bếp."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Canh mồng tơi nấu cua đồng",
+        badge: "Giải nhiệt • Đậm vị quê",
+        time: "25 phút",
+        timeCategory: "slow",
+        priceRange: "~50.000 – 69.000đ",
+        priceCategory: "medium",
+        servings: "3–4 người ăn",
+        accentColor: "from-emerald-600 to-teal-600",
+        icon: "🦀",
+        summary: "Món canh giải nhiệt kinh điển ngày hè với gạch riêu cua đóng mảng béo ngậy cùng rau mồng tơi, mướp hương xanh mướt.",
+        ingredients: [
+          { name: "Cua đồng xay sẵn (hoặc cua tươi)", amount: "250g", price: "~35.000 – 45.000đ" },
+          { name: "Rau mồng tơi", amount: "1 bó lớn (~300g)", price: "~7.000 – 12.000đ" },
+          { name: "Mướp hương", amount: "1/2 – 1 trái", price: "~6.000 – 10.000đ" },
+          { name: "Hành tím băm", amount: "1 củ", price: "~2.000đ" }
+        ],
+        steps: [
+          {
+            title: "Sơ chế",
+            desc: "Rau mồng tơi nhặt lấy lá non và đọt non, rửa sạch, để ráo (có thể cắt ngắn vừa ăn). Mướp gọt vỏ, bổ đôi và thái lát xéo. Hòa cua xay với khoảng 1 – 1,2 lít nước, khuấy nhẹ rồi lọc qua rây bỏ xác, giữ lại phần nước cua."
+          },
+          {
+            title: "Nấu riêu cua",
+            desc: "Bắc nồi nước cua lên bếp, đun lửa vừa và khuấy nhẹ lúc đầu để cua không bén đáy. Khi nước nóng già, giảm nhỏ lửa để riêu cua kết mảng nổi lên mặt, dùng vá hớt nhẹ phần riêu ra bát riêng."
+          },
+          {
+            title: "Hoàn thiện",
+            desc: "Cho mướp vào nồi nước cua nấu khoảng 2 phút, tiếp theo cho rau mồng tơi vào đảo đều, nêm gia vị vừa ăn. Khi rau vừa chín tới, trút nhẹ phần riêu cua trở lại nồi (hoặc cho lên trên bát canh) rồi tắt bếp ngay để giữ màu xanh của rau."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Canh hẹ nấu đậu hũ non",
+        badge: "Nhanh gọn • Nhẹ bụng",
+        time: "12 phút",
+        timeCategory: "fast",
+        priceRange: "~32.000 – 48.000đ",
+        priceCategory: "budget",
+        servings: "3–4 người ăn",
+        accentColor: "from-lime-600 to-green-600",
+        icon: "🌱",
+        summary: "Đậu hũ non mềm mịn tan trong miệng hòa quyện cùng lá hẹ xanh tươi giòn ngọt và nước dùng thanh nhẹ.",
+        ingredients: [
+          { name: "Đậu hũ non", amount: "2 hộp/miếng (~250–300g)", price: "~12.000 – 18.000đ" },
+          { name: "Lá hẹ", amount: "150g", price: "~8.000 – 12.000đ" },
+          { name: "Thịt băm (tùy chọn tăng vị ngọt)", amount: "100g", price: "~12.000 – 18.000đ" }
+        ],
+        steps: [
+          {
+            title: "Sơ chế",
+            desc: "Đậu hũ non cắt miếng vuông vừa ăn nhẹ tay. Lá hẹ rửa sạch, cắt khúc khoảng 3–4cm."
+          },
+          {
+            title: "Nấu nước dùng",
+            desc: "Đun sôi khoảng 1 lít nước (nếu dùng thịt băm, xào sơ thịt băm với chút hành/gia vị rồi cho vào nồi nước đun sôi)."
+          },
+          {
+            title: "Thả đậu và hẹ",
+            desc: "Nêm hạt nêm, chút muối cho vừa miệng. Nhẹ nhàng thả đậu hũ non vào đun sôi lăn tăn khoảng 2 phút. Cho lá hẹ vào, đảo nhẹ tay rồi tắt bếp ngay để hẹ giữ màu xanh tươi và độ giòn ngọt."
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Canh cải bẹ xanh nấu gừng",
+        badge: "Ấm bụng • Giải cảm",
+        time: "15 phút",
+        timeCategory: "fast",
+        priceRange: "~28.000 – 42.000đ",
+        priceCategory: "budget",
+        servings: "3–4 người ăn",
+        accentColor: "from-green-600 to-emerald-700",
+        icon: "🥬",
+        summary: "Vị hơi cay nồng ấm áp của gừng tươi quyện với rau cải bẹ xanh giòn ngọt và thịt băm rất tốt cho tiêu hóa.",
+        ingredients: [
+          { name: "Cải bẹ xanh", amount: "1 bó (~350–400g)", price: "~8.000 – 14.000đ" },
+          { name: "Thịt heo xay/băm", amount: "150g", price: "~18.000 – 25.000đ" },
+          { name: "Gừng tươi", amount: "1 nhánh nhỏ (~30g)", price: "~2.000 – 3.000đ" }
+        ],
+        steps: [
+          {
+            title: "Sơ chế",
+            desc: "Cải bẹ xanh tách lá, rửa sạch từng lá rồi cắt khúc vừa ăn. Gừng cạo vỏ, thái sợi chỉ hoặc băm nhỏ."
+          },
+          {
+            title: "Xào thịt và gừng",
+            desc: "Phi thơm chút hành/gừng với dầu ăn, cho thịt xay vào xào săn và nêm chút gia vị cho đậm đà."
+          },
+          {
+            title: "Nấu canh",
+            desc: "Đổ khoảng 1 lít nước vào nồi, đun sôi và hớt bọt (nếu có). Cho cải bẹ xanh vào nấu khoảng 2–3 phút đến khi rau vừa chín tới, cho phần gừng còn lại vào, nêm nếm lại vừa ăn rồi tắt bếp."
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Canh mướp đắng nhồi thịt",
+        badge: "Thanh lọc • Đậm đà",
+        time: "30 phút",
+        timeCategory: "slow",
+        priceRange: "~46.000 – 65.000đ",
+        priceCategory: "medium",
+        servings: "3–4 người ăn",
+        accentColor: "from-teal-600 to-emerald-700",
+        icon: "🥒",
+        summary: "Khổ qua hầm mềm giảm vị đắng, ôm trọn phần nhân thịt băm mộc nhĩ sần sật thơm tiêu hành.",
+        ingredients: [
+          { name: "Mướp đắng (khổ qua)", amount: "3–4 trái (~400–500g)", price: "~8.000 – 15.000đ" },
+          { name: "Thịt heo xay/băm", amount: "250g", price: "~30.000 – 40.000đ" },
+          { name: "Mộc nhĩ (nấm mèo) + bún tàu", amount: "1 ít", price: "~5.000đ" },
+          { name: "Hành lá, ngò rí", amount: "1 ít", price: "~3.000 – 5.000đ" }
+        ],
+        steps: [
+          {
+            title: "Sơ chế",
+            desc: "Mướp đắng rửa sạch, cắt khúc khoảng 4–5cm, dùng thìa nhỏ móc sạch ruột và hạt. Mộc nhĩ ngâm nở, rửa sạch, băm nhỏ; hành lá thái nhỏ (giữ phần đầu hành để trộn nhân, phần lá để rắc mặt)."
+          },
+          {
+            title: "Trộn và nhồi nhân",
+            desc: "Trộn đều thịt xay, mộc nhĩ, đầu hành băm cùng chút tiêu, hạt nêm, nước mắm, đường. Nhồi nhân chặt vừa phải vào từng khúc mướp đắng."
+          },
+          {
+            title: "Hầm canh",
+            desc: "Đun sôi khoảng 1,2 lít nước, thả từng khúc mướp đắng vào. Khi nước sôi lại, hạ lửa nhỏ và nấu liu riu khoảng 15–20 phút, thỉnh thoảng hớt bọt. Khi mướp chín mềm và nhân thịt chín hẳn, nêm nếm lại cho vừa ăn, rắc hành lá/tiêu rồi tắt bếp."
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: "Canh rau lang nấu tôm",
+        badge: "Mát ruột • Ngọt thanh",
+        time: "15 phút",
+        timeCategory: "fast",
+        priceRange: "~28.000 – 51.000đ",
+        priceCategory: "budget",
+        servings: "3–4 người ăn",
+        accentColor: "from-orange-500 to-amber-500",
+        icon: "🦐",
+        summary: "Đọt rau lang non mềm mượt nấu cùng tôm tươi giã dập tạo nên bát canh ngọt lịm, cực kỳ đưa cơm.",
+        ingredients: [
+          { name: "Rau lang", amount: "1–2 bó (~350–400g)", price: "~8.000 – 14.000đ" },
+          { name: "Tôm tươi (tôm thẻ/tôm sú)", amount: "150 – 200g", price: "~18.000 – 35.000đ" },
+          { name: "Hành tím băm", amount: "1 củ", price: "~2.000đ" }
+        ],
+        steps: [
+          {
+            title: "Sơ chế",
+            desc: "Rau lang nhặt lấy phần đọt non và lá non, rửa sạch, để ráo. Tôm rửa sạch, bóc vỏ, bỏ đầu và chỉ lưng, băm nhỏ hoặc giã dập rồi ướp nhẹ với chút hạt nêm, tiêu."
+          },
+          {
+            title: "Xào tôm",
+            desc: "Phi thơm hành tím với chút dầu ăn, cho tôm vào xào săn khoảng 1–2 phút cho thơm và dậy màu."
+          },
+          {
+            title: "Nấu canh",
+            desc: "Đổ khoảng 1 lít nước vào nồi, đun sôi. Khi nước sôi, cho rau lang vào đảo đều, nêm muối/hạt nêm vừa ăn. Nấu thêm khoảng 2–3 phút đến khi rau lang chín mềm là tắt bếp (tránh nấu quá lâu làm rau bị thâm và mềm nhũn)."
+          }
+        ]
+      }
+    ];
+
+    // Trạng thái ứng dụng
+    let currentLayout = 'grid';
+    let expandedCards = new Set([1, 2, 3, 4, 5, 6, 7]); // Mặc định mở tất cả để dễ đọc
+    let checkedIngredients = JSON.parse(localStorage.getItem('soupChecklist') || '{}');
+
+    // Hiển thị thông báo Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // Lưu trạng thái checklist đi chợ
+    function toggleIngredientCheck(recipeId, idx) {
+      const key = `${recipeId}-${idx}`;
+      checkedIngredients[key] = !checkedIngredients[key];
+      localStorage.setItem('soupChecklist', JSON.stringify(checkedIngredients));
+      renderRecipes();
+    }
+
+    function resetChecklist() {
+      checkedIngredients = {};
+      localStorage.removeItem('soupChecklist');
+      renderRecipes();
+      showToast('Đã bỏ chọn toàn bộ danh sách đi chợ!');
+    }
+
+    // Mở rộng / Thu gọn từng thẻ
+    function toggleCardExpand(recipeId) {
+      if (expandedCards.has(recipeId)) {
+        expandedCards.delete(recipeId);
+      } else {
+        expandedCards.add(recipeId);
+      }
+      renderRecipes();
+    }
+
+    function toggleAllRecipes(expand) {
+      if (expand) {
+        recipes.forEach(r => expandedCards.add(r.id));
+      } else {
+        expandedCards.clear();
+      }
+      renderRecipes();
+    }
+
+    // Chuyển đổi bố cục Grid / List
+    function setLayout(layout) {
+      currentLayout = layout;
+      const btnGrid = document.getElementById('btn-grid');
+      const btnList = document.getElementById('btn-list');
+      const container = document.getElementById('recipes-container');
+
+      if (layout === 'grid') {
+        btnGrid.className = 'p-2.5 rounded-xl bg-herb-600 text-white transition cursor-pointer';
+        btnList.className = 'p-2.5 rounded-xl bg-cream-100 text-stone-600 hover:bg-cream-200 transition cursor-pointer';
+        container.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6';
+      } else {
+        btnList.className = 'p-2.5 rounded-xl bg-herb-600 text-white transition cursor-pointer';
+        btnGrid.className = 'p-2.5 rounded-xl bg-cream-100 text-stone-600 hover:bg-cream-200 transition cursor-pointer';
+        container.className = 'grid grid-cols-1 gap-6 max-w-4xl mx-auto';
+      }
+    }
+
+    // Sao chép công thức vào clipboard (dùng execCommand tương thích iframe)
+    function copyRecipe(recipeId) {
+      const r = recipes.find(item => item.id === recipeId);
+      if (!r) return;
+
+      const ingText = r.ingredients
+        .map(i => `- ${i.name}: ${i.amount} (${i.price})`)
+        .join('\n');
+      const stepText = r.steps
+        .map((s, idx) => `${idx + 1}. ${s.title}: ${s.desc}`)
+        .join('\n');
+
+      const fullText = `${r.id}. ${r.title.toUpperCase()} (${r.servings})\n` +
+        `Ước tính chi phí chính: ${r.priceRange}\n\n` +
+        `NGUYÊN LIỆU & ĐỊNH LƯỢNG:\n${ingText}\n\n` +
+        `CÁCH NẤU:\n${stepText}`;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = fullText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Đã sao chép công thức "${r.title}"!`);
+      } catch (err) {
+        showToast('Không thể sao chép tự động, vui lòng thử lại.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Mở Modal xem chi tiết tập trung
+    function openModal(recipeId) {
+      const r = recipes.find(item => item.id === recipeId);
+      if (!r) return;
+
+      const modal = document.getElementById('recipe-modal');
+      const content = document.getElementById('modal-content');
+
+      content.innerHTML = `
+        <div class="bg-gradient-to-r ${r.accentColor} p-6 sm:p-8 text-white relative rounded-t-3xl">
+          <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/20 hover:bg-black/30 flex items-center justify-center text-white transition cursor-pointer">
+            ✕
+          </button>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-3xl">${r.icon}</span>
+            <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">${r.badge}</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">${r.id}. ${r.title}</h2>
+          <div class="flex flex-wrap gap-4 mt-3 text-xs sm:text-sm text-white/90 font-medium">
+            <span>👥 ${r.servings}</span>
+            <span>⏱️ ${r.time}</span>
+            <span>💰 ${r.priceRange}</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <p class="text-stone-600 text-sm leading-relaxed bg-cream-50 p-4 rounded-2xl border border-cream-200">
+            ${r.summary}
+          </p>
+
+          <div>
+            <h3 class="text-base font-bold text-stone-800 mb-3 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-herb-100 text-herb-700 flex items-center justify-center text-xs">🛒</span>
+              Bảng nguyên liệu, định lượng &amp; giá tham khảo
+            </h3>
+            <div class="overflow-hidden rounded-2xl border border-stone-200">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-cream-100 text-stone-700 text-xs uppercase">
+                    <th class="py-2.5 px-4 font-semibold">Nguyên liệu</th>
+                    <th class="py-2.5 px-4 font-semibold">Định lượng</th>
+                    <th class="py-2.5 px-4 font-semibold text-right">Giá ước tính</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100">
+                  ${r.ingredients.map(ing => `
+                    <tr class="hover:bg-cream-50/70">
+                      <td class="py-2.5 px-4 font-medium text-stone-800">${ing.name}</td>
+                      <td class="py-2.5 px-4 text-stone-600">${ing.amount}</td>
+                      <td class="py-2.5 px-4 text-right font-semibold text-terracotta-600">${ing.price}</td>
+                    </tr>
+                  `).join('')}
+                  <tr class="bg-herb-50 font-bold text-herb-700">
+                    <td colspan="2" class="py-3 px-4">Tổng ước tính chi phí nguyên liệu chính</td>
+                    <td class="py-3 px-4 text-right">${r.priceRange}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-base font-bold text-stone-800 mb-3 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-terracotta-100 text-terracotta-600 flex items-center justify-center text-xs">🍳</span>
+              Các bước thực hiện
+            </h3>
+            <div class="space-y-3">
+              ${r.steps.map((step, i) => `
+                <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200/80">
+                  <div class="font-bold text-herb-700 text-sm mb-1">Bước ${i + 1}: ${step.title}</div>
+                  <p class="text-stone-700 text-sm leading-relaxed">${step.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap justify-end gap-3">
+            <button onclick="copyRecipe(${r.id})" class="px-5 py-2.5 rounded-xl bg-herb-600 hover:bg-herb-700 text-white text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+              <span>📋</span> Sao chép công thức
+            </button>
+            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold transition cursor-pointer">
+              Đóng
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('recipe-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Đóng modal khi click ra ngoài
+    document.getElementById('recipe-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Lọc và hiển thị danh sách món canh
+    function renderRecipes() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const priceFilter = document.getElementById('price-filter').value;
+      const timeFilter = document.getElementById('time-filter').value;
+
+      const filtered = recipes.filter(r => {
+        const matchText =
+          r.title.toLowerCase().includes(query) ||
+          r.summary.toLowerCase().includes(query) ||
+          r.ingredients.some(i => i.name.toLowerCase().includes(query));
+
+        const matchPrice = priceFilter === 'all' || r.priceCategory === priceFilter;
+        const matchTime = timeFilter === 'all' || r.timeCategory === timeFilter;
+
+        return matchText && matchPrice && matchTime;
+      });
+
+      document.getElementById('result-count').textContent = filtered.length;
+      const container = document.getElementById('recipes-container');
+      const emptyState = document.getElementById('empty-state');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map(r => {
+        const isExpanded = expandedCards.has(r.id);
+        const checkedCount = r.ingredients.filter((_, idx) => checkedIngredients[`${r.id}-${idx}`]).length;
+
+        return `
+          <article class="recipe-card bg-white rounded-3xl border border-stone-200/90 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
+            <!-- Card Top Banner -->
+            <div class="p-5 sm:p-6 pb-4 border-b border-stone-100">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${r.accentColor} text-white flex items-center justify-center text-2xl shadow-sm shrink-0">
+                    ${r.icon}
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                      <span class="text-xs font-bold uppercase tracking-wider text-herb-600 bg-herb-50 px-2.5 py-0.5 rounded-lg">
+                        Món #${r.id}
+                      </span>
+                      <span class="text-xs font-medium text-stone-500 bg-cream-100 px-2.5 py-0.5 rounded-lg">
+                        ${r.badge}
+                      </span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-stone-800 leading-snug">
+                      ${r.title}
+                    </h2>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+                ${r.summary}
+              </p>
+
+              <!-- Meta Pills -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                  <span class="px-3 py-1.5 rounded-xl bg-terracotta-50 text-terracotta-600 border border-terracotta-100">
+                    💰 ${r.priceRange}
+                  </span>
+                  <span class="px-3 py-1.5 rounded-xl bg-cream-100 text-stone-700">
+                    ⏱️ ${r.time}
+                  </span>
+                  <span class="px-3 py-1.5 rounded-xl bg-herb-50 text-herb-700">
+                    👥 ${r.servings}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible Body -->
+            ${isExpanded ? `
+              <div class="p-5 sm:p-6 space-y-5 flex-1">
+                <!-- Ingredients Checklist & Price Table -->
+                <div>
+                  <div class="flex items-center justify-between mb-2.5">
+                    <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wide text-stone-700 flex items-center gap-1.5">
+                      <span>🛒</span> Nguyên liệu &amp; Giá tham khảo
+                    </h3>
+                    <span class="text-xs font-medium text-herb-600">
+                      Đã chuẩn bị: ${checkedCount}/${r.ingredients.length}
+                    </span>
+                  </div>
+
+                  <div class="rounded-2xl border border-stone-200/80 overflow-hidden bg-cream-50/40">
+                    <div class="divide-y divide-stone-100">
+                      ${r.ingredients.map((ing, idx) => {
+                        const isChecked = !!checkedIngredients[`${r.id}-${idx}`];
+                        return `
+                          <label class="flex items-center justify-between gap-3 p-3 hover:bg-cream-100/60 transition cursor-pointer select-none">
+                            <div class="flex items-center gap-3 min-w-0">
+                              <input
+                                type="checkbox"
+                                ${isChecked ? 'checked' : ''}
+                                onchange="toggleIngredientCheck(${r.id}, ${idx})"
+                                class="w-4 h-4 rounded text-herb-600 focus:ring-herb-500 border-stone-300 cursor-pointer shrink-0"
+                              />
+                              <div class="truncate">
+                                <span class="text-sm font-medium ${isChecked ? 'line-through text-stone-400' : 'text-stone-800'}">
+                                  ${ing.name}
+                                </span>
+                                <span class="block sm:inline sm:ml-1.5 text-xs text-stone-500">
+                                  (${ing.amount})
+                                </span>
+                              </div>
+                            </div>
+                            <span class="text-xs font-semibold text-terracotta-600 whitespace-nowrap shrink-0">
+                              ${ing.price}
+                            </span>
+                          </label>
+                        `;
+                      }).join('')}
+                    </div>
+                    <div class="bg-herb-50/90 px-3.5 py-2.5 flex items-center justify-between text-xs sm:text-sm font-bold text-herb-700 border-t border-herb-100">
+                      <span>Ước tính chi phí chính:</span>
+                      <span>${r.priceRange}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cooking Steps -->
+                <div>
+                  <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wide text-stone-700 mb-2.5 flex items-center gap-1.5">
+                    <span>👩‍🍳</span> Cách nấu 3 bước
+                  </h3>
+                  <div class="space-y-2.5">
+                    ${r.steps.map((step, sIdx) => `
+                      <div class="flex gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-200/70">
+                        <div class="w-6 h-6 rounded-full bg-herb-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                          ${sIdx + 1}
+                        </div>
+                        <div class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                          <span class="font-bold text-stone-900">${step.title}:</span> ${step.desc}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Card Footer Actions -->
+            <div class="px-5 sm:px-6 py-3.5 bg-cream-50 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 no-print mt-auto">
+              <button
+                onclick="toggleCardExpand(${r.id})"
+                class="text-xs sm:text-sm font-semibold text-herb-700 hover:text-herb-800 flex items-center gap-1.5 py-1.5 px-2.5 rounded-xl hover:bg-herb-100/60 transition cursor-pointer"
+              >
+                <span>${isExpanded ? '▲ Thu gọn' : '▼ Xem công thức'}</span>
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="openModal(${r.id})"
+                  class="px-3 py-1.5 rounded-xl bg-white border border-stone-200 hover:border-herb-500 text-stone-700 hover:text-herb-700 text-xs font-semibold transition cursor-pointer"
+                >
+                  🔍 Chi tiết
+                </button>
+                <button
+                  onclick="copyRecipe(${r.id})"
+                  class="px-3 py-1.5 rounded-xl bg-herb-600 hover:bg-herb-700 text-white text-xs font-semibold transition flex items-center gap-1 cursor-pointer"
+                >
+                  <span>📋</span> Sao chép
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('price-filter').value = 'all';
+      document.getElementById('time-filter').value = 'all';
+      renderRecipes();
+    }
+
+    // Gắn sự kiện tìm kiếm & lọc
+    document.getElementById('search-input').addEventListener('input', renderRecipes);
+    document.getElementById('price-filter').addEventListener('change', renderRecipes);
+    document.getElementById('time-filter').addEventListener('change', renderRecipes);
+
+    // Khởi tạo ban đầu
+    renderRecipes();
+  </script>
+</body>
+</html>
