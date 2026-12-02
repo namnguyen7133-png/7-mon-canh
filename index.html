@@ -160,7 +160,27 @@
     .status {
       font-size: 0.86rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+    .type-filter {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .type-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .type-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
     }
     .file-list {
       display: flex;
@@ -243,7 +263,7 @@
     <header>
       <div>
         <h1>Tra cứu & Nghe đọc: 7-mon-canh</h1>
-        <p>Kho của <strong>namnguyen7133-png</strong> — Tìm ký tự/từ khóa nhanh và đọc bằng Edge.</p>
+        <p>Kho của <strong>namnguyen7133-png</strong> — Hỗ trợ cả tệp <strong>.txt</strong> và <strong>.html</strong>.</p>
       </div>
       <div class="edge-actions">
         <button class="btn btn-edge" id="openEdgePcBtn" type="button">💻 Mở Edge (Máy tính)</button>
@@ -253,8 +273,8 @@
 
     <div class="guide-box" id="guideBox">
       <strong>Hướng dẫn bật Đọc to (Voice Aloud) trên Edge:</strong><br/>
-      • <strong>Máy tính:</strong> Nhấn <code>Ctrl + Shift + U</code> hoặc bấm biểu tượng chữ <b>A</b> có sóng âm ở thanh địa chỉ.<br/>
-      • <strong>Điện thoại:</strong> Link đã được sao chép & thử mở bằng Microsoft Edge; bấm <b>Menu (☰ / ...)</b> ở thanh dưới → chọn <b>Đọc to (Read aloud)</b>.
+      - <strong>Máy tính:</strong> Nhấn <code>Ctrl + Shift + U</code> hoặc bấm biểu tượng chữ <b>A</b> có sóng âm ở thanh địa chỉ.<br/>
+      - <strong>Điện thoại:</strong> Link đã được sao chép & thử mở bằng Microsoft Edge; bấm <b>Menu (☰ / ...)</b> ở thanh dưới → chọn <b>Đọc to (Read aloud)</b>.
     </div>
 
     <div class="tts-bar">
@@ -272,7 +292,7 @@
 
     <div class="search-box">
       <div class="input-row">
-        <input type="text" id="searchInput" placeholder="Nhập từ khóa hoặc ký tự cần tìm..." autocomplete="off" />
+        <input type="text" id="searchInput" placeholder="Nhập từ khóa hoặc ký tự cần tìm trong tệp .txt và .html..." autocomplete="off" />
         <button class="btn" id="clearBtn" type="button">Xóa</button>
       </div>
       <div class="options">
@@ -281,7 +301,12 @@
       </div>
     </div>
 
-    <div class="status" id="status">Đang tải danh sách tệp từ GitHub...</div>
+    <div class="status" id="status">Đang tải danh sách tệp .txt và .html từ GitHub...</div>
+    <div class="type-filter" id="typeFilter">
+      <button class="type-btn active" data-type="all" type="button">Tất cả (.txt + .html)</button>
+      <button class="type-btn" data-type="txt" type="button">Chỉ tệp .txt</button>
+      <button class="type-btn" data-type="html" type="button">Chỉ tệp .html</button>
+    </div>
     <div class="file-list" id="fileList"></div>
     <div id="results"></div>
   </div>
@@ -290,12 +315,14 @@
     const OWNER = "namnguyen7133-png";
     const REPO = "7-mon-canh";
     const BRANCH = "main";
-    const IGNORE_FILES = new Set(["index.html", "README.md", ".gitignore"]);
+    const IGNORE_FILES = new Set(["index.html"]);
+    const SUPPORTED_EXTS = new Set(["txt", "html"]);
 
     const searchInput = document.getElementById("searchInput");
     const ignoreAccentsEl = document.getElementById("ignoreAccents");
     const caseSensitiveEl = document.getElementById("caseSensitive");
     const statusEl = document.getElementById("status");
+    const typeFilterEl = document.getElementById("typeFilter");
     const fileListEl = document.getElementById("fileList");
     const resultsEl = document.getElementById("results");
     const clearBtn = document.getElementById("clearBtn");
@@ -326,12 +353,31 @@
     };
 
     let docs = [];
+    let selectedType = "all";
     let selectedFile = null;
     let voices = [];
     let isReading = false;
     let currentLineIdx = 0;
 
+    function getExtension(filePath) {
+      const parts = filePath.split(".");
+      return parts.length > 1 ? parts.pop().toLowerCase() : "";
+    }
+
+    function extractSpeakableText(line, ext) {
+      if (ext !== "html") {
+        return line.replace(/[#*`]+/g, " ").trim();
+      }
+      const withoutScripts = line
+        .replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .replace(/<style[\s\S]*?<\/style>/gi, " ");
+      const tmp = document.createElement("div");
+      tmp.innerHTML = withoutScripts;
+      return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+    }
+
     function loadVoices() {
+      if (typeof speechSynthesis === "undefined") return;
       voices = speechSynthesis.getVoices();
       voiceSelect.innerHTML = "";
       const viVoices = voices.filter(v => v.lang.toLowerCase().includes("vi"));
@@ -377,6 +423,11 @@
       return result;
     }
 
+    function getFilteredDocsByType() {
+      if (selectedType === "all") return docs;
+      return docs.filter(d => d.ext === selectedType);
+    }
+
     async function loadRepoFiles() {
       try {
         const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
@@ -384,25 +435,30 @@
         if (!res.ok) throw new Error("Không thể tải cây thư mục từ GitHub API.");
         const data = await res.json();
 
-        const files = (data.tree || []).filter(
-          item => item.type === "blob" && !IGNORE_FILES.has(item.path)
-        );
+        const files = (data.tree || []).filter(item => {
+          if (item.type !== "blob" || IGNORE_FILES.has(item.path)) return false;
+          return SUPPORTED_EXTS.has(getExtension(item.path));
+        });
 
-        statusEl.textContent = `Đang tải ${files.length} tệp...`;
+        statusEl.textContent = `Đang tải ${files.length} tệp (.txt & .html)...`;
 
         docs = await Promise.all(
           files.map(async f => {
+            const ext = getExtension(f.path);
             const encoded = encodeURIComponent(f.path).replace(/%2F/g, "/");
             const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encoded}`;
             const htmlUrl = `https://github.com/${OWNER}/${REPO}/blob/${BRANCH}/${encoded}`;
             const textRes = await fetch(rawUrl);
             const text = textRes.ok ? await textRes.text() : "";
-            return { name: f.path, htmlUrl, lines: text.split(/\r?\n/) };
+            return { name: f.path, ext, htmlUrl, lines: text.split(/\r?\n/) };
           })
         );
 
+        const txtCount = docs.filter(d => d.ext === "txt").length;
+        const htmlCount = docs.filter(d => d.ext === "html").length;
         if (docs.length > 0) selectedFile = docs[0].name;
-        statusEl.textContent = `Đã tải xong ${docs.length} tệp. Nhập ký tự/từ khóa để tìm kiếm.`;
+
+        statusEl.textContent = `Đã tải xong ${docs.length} tệp (${txtCount} .txt, ${htmlCount} .html). Nhập từ khóa để tìm kiếm.`;
         renderFileBadges();
         renderResults();
       } catch (err) {
@@ -410,15 +466,31 @@
       }
     }
 
+    typeFilterEl.querySelectorAll(".type-btn").forEach(btn => {
+      btn.onclick = () => {
+        stopReading();
+        selectedType = btn.dataset.type;
+        typeFilterEl.querySelectorAll(".type-btn").forEach(b => b.classList.toggle("active", b === btn));
+        const pool = getFilteredDocsByType();
+        if (selectedFile && !pool.some(d => d.name === selectedFile)) {
+          selectedFile = pool.length ? pool[0].name : null;
+        }
+        renderFileBadges();
+        renderResults();
+      };
+    });
+
     function renderFileBadges() {
+      const pool = getFilteredDocsByType();
       fileListEl.innerHTML = "";
+
       const allBtn = document.createElement("span");
       allBtn.className = "file-badge" + (selectedFile === null ? " active" : "");
-      allBtn.textContent = `Tất cả (${docs.length})`;
-      allBtn.onclick = () => { selectedFile = null; renderFileBadges(); renderResults(); };
+      allBtn.textContent = `Tất cả (${pool.length})`;
+      allBtn.onclick = () => { stopReading(); selectedFile = null; renderFileBadges(); renderResults(); };
       fileListEl.appendChild(allBtn);
 
-      docs.forEach(doc => {
+      pool.forEach(doc => {
         const badge = document.createElement("span");
         badge.className = "file-badge" + (selectedFile === doc.name ? " active" : "");
         badge.textContent = doc.name;
@@ -436,7 +508,8 @@
       const rawQuery = searchInput.value.trim();
       const ignoreAccents = ignoreAccentsEl.checked;
       const caseSensitive = caseSensitiveEl.checked;
-      const targetDocs = selectedFile ? docs.filter(d => d.name === selectedFile) : docs;
+      const typePool = getFilteredDocsByType();
+      const targetDocs = selectedFile ? typePool.filter(d => d.name === selectedFile) : typePool;
 
       if (!rawQuery) {
         if (selectedFile && targetDocs.length) {
@@ -445,10 +518,10 @@
             <div class="result-card">
               <div class="result-header">
                 <a class="result-title" href="${doc.htmlUrl}" target="_blank">${escapeHtml(doc.name)}</a>
-                <span class="match-count">${doc.lines.length} dòng</span>
+                <span class="match-count">.${doc.ext} · ${doc.lines.length} dòng</span>
               </div>
               ${doc.lines.map((line, idx) =>
-                `<div class="snippet"><span class="line-num">${idx + 1}</span>${escapeHtml(line)}</div>`
+                `<div class="snippet" data-ext="${doc.ext}"><span class="line-num">${idx + 1}</span>${escapeHtml(line)}</div>`
               ).join("")}
             </div>`;
           bindReadClicks();
@@ -481,16 +554,16 @@
             <div class="result-card">
               <div class="result-header">
                 <a class="result-title" href="${doc.htmlUrl}" target="_blank">${escapeHtml(doc.name)}</a>
-                <span class="match-count">${matchedLines.length} dòng khớp</span>
+                <span class="match-count">.${doc.ext} · ${matchedLines.length} dòng khớp</span>
               </div>
               ${matchedLines.map(m =>
-                `<div class="snippet"><span class="line-num">#${m.lineNum}</span>${highlightText(m.text, rawQuery, ignoreAccents, caseSensitive)}</div>`
+                `<div class="snippet" data-ext="${doc.ext}"><span class="line-num">#${m.lineNum}</span>${highlightText(m.text, rawQuery, ignoreAccents, caseSensitive)}</div>`
               ).join("")}
             </div>`;
         }
       });
 
-      statusEl.textContent = `Tìm thấy ${totalMatches} dòng khớp trong ${matchedFiles} tệp cho "${rawQuery}".`;
+      statusEl.textContent = `Tìm thấy ${totalMatches} dòng khớp trong ${matchedFiles} tệp (.txt/.html) cho "${rawQuery}".`;
       resultsEl.innerHTML = html || `<p style="color: var(--muted);">Không tìm thấy kết quả nào phù hợp.</p>`;
       bindReadClicks();
     }
@@ -503,13 +576,13 @@
 
     function stopReading() {
       isReading = false;
-      speechSynthesis.cancel();
+      if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
       document.querySelectorAll(".snippet.reading").forEach(el => el.classList.remove("reading"));
     }
 
     function startReadingFrom(startIndex = 0) {
       const snippets = Array.from(document.querySelectorAll(".snippet"));
-      if (!snippets.length) return;
+      if (!snippets.length || typeof speechSynthesis === "undefined") return;
       stopReading();
       isReading = true;
       currentLineIdx = startIndex;
@@ -524,7 +597,9 @@
         el.classList.add("reading");
         el.scrollIntoView({ behavior: "smooth", block: "center" });
 
-        const cleanText = el.textContent.replace(/^#?\d+\s*/, "").replace(/[#*`]+/g, " ").trim();
+        const ext = el.dataset.ext || "txt";
+        const rawLineWithoutNum = el.textContent.replace(/^#?\d+\s*/, "");
+        const cleanText = extractSpeakableText(rawLineWithoutNum, ext);
         if (!cleanText) { currentLineIdx++; next(); return; }
 
         const u = new SpeechSynthesisUtterance(cleanText);
@@ -541,6 +616,7 @@
 
     playBtn.onclick = () => startReadingFrom(0);
     pauseBtn.onclick = () => {
+      if (typeof speechSynthesis === "undefined") return;
       if (speechSynthesis.paused) speechSynthesis.resume();
       else if (speechSynthesis.speaking) speechSynthesis.pause();
     };
